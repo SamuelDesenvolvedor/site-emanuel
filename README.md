@@ -6,7 +6,7 @@ Site institucional responsivo de uma corretora de seguros, construído do zero c
 
 ## 📸 Preview
 
-<img width="1815" height="956" alt="image" src="https://github.com/user-attachments/assets/cfbf9f41-53ec-438d-bb8d-d8dc816ac8b8" />
+<img width="1902" height="954" alt="image" src="https://github.com/user-attachments/assets/35fec611-3b83-4ae9-9a93-e540974f23ae" />
 
 
 ## ✨ Destaques

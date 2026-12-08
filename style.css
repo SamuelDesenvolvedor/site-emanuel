@@ -118,3 +118,23 @@ footer .wm-s{font-size:14px}
 footer .wm-c{color:rgba(255,255,255,.78);font-size:12px}
 .parceiro{gap:14px}
 .parceiro img{width:auto;height:30px;border-radius:0;background:none;border:0;padding:0;object-fit:contain}
+
+/* v3: fotos de fundo e brilho nas laterais */
+section{position:relative;isolation:isolate}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:url("imagens/fundos/praia.svg") center 82%/cover no-repeat;opacity:.9;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,30,70,.93) 0,rgba(8,30,70,.7) 40%,rgba(8,30,70,.25) 100%)}
+#seguros:before,#consorcio:before,#como:before,#duvidas:before,#cotacao:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(42,102,209,.16) 0,rgba(42,102,209,0) 24%,rgba(42,102,209,0) 76%,rgba(42,102,209,.16) 100%)}
+#cotacao:after{background:linear-gradient(90deg,rgba(42,102,209,.26) 0,rgba(42,102,209,0) 26%,rgba(42,102,209,0) 74%,rgba(42,102,209,.26) 100%),radial-gradient(ellipse at 50% 0,rgba(42,102,209,.14),transparent 60%)}
+@media(prefers-color-scheme:dark){
+#por-que-vida{overflow:hidden}
+#por-que-vida .wrap{position:relative;z-index:1}
+#por-que-vida:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("imagens/fundos/lago.svg") center 60%/cover no-repeat;opacity:.55;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+#por-que-vida:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,20,45,.82) 0,rgba(8,20,45,.55) 50%,rgba(8,20,45,0) 82%)}
+#cotacao{overflow:hidden}
+#cotacao:before{content:"";position:absolute;inset:30% 45% 0 0;z-index:-1;pointer-events:none;background:url("imagens/fundos/maos.svg") 20% 40%/cover no-repeat;opacity:.8;filter:grayscale(1) sepia(.6) hue-rotate(185deg) saturate(1.5) brightness(1.1) contrast(1.05);
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 60%,transparent 100%),linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 60%,transparent 100%),linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
+@media(max-width:800px){#cotacao:before{inset:0;opacity:.3}}

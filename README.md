@@ -1,6 +1,6 @@
 # 🛡️ Emanoel Corretora de Seguros — Site Institucional
 
-Site institucional responsivo desenvolvido para uma corretora de seguros de vida, construído do zero com HTML, CSS e JavaScript puro. A identidade visual em azul-marinho e dourado foi pensada para transmitir confiança e sofisticação.
+Site institucional responsivo de uma corretora de seguros, construído do zero com HTML, CSS e JavaScript puro. Apresenta seguros de vida, saúde, residencial e empresarial, além de consórcio, com atendimento direto pelo WhatsApp.
 
 🔗 **Ver o site no ar:** [https://emanoelseguros.com.br](https://emanoelseguros.com.br)
 
@@ -11,21 +11,20 @@ Site institucional responsivo desenvolvido para uma corretora de seguros de vida
 
 ## ✨ Destaques
 
-- Layout 100% responsivo (celular, tablet e computador)
-- Menu mobile com navegação suave entre as seções
-- Seção de perguntas frequentes (FAQ) com `<details>` nativo, sem JavaScript
-- Formulário de cotação que abre o e-mail do visitante com a mensagem pronta, incluindo consentimento para contato (LGPD)
-- Botão flutuante de WhatsApp com mensagem pré-preenchida
-- Ano do rodapé atualizado automaticamente
+- Layout responsivo, com modo escuro automático conforme a preferência do dispositivo
+- Seções de seguros (vida, saúde e odonto, residencial, empresarial e vida em grupo) e de consórcio, com glossário e comparação com financiamento
+- Formulário de cotação que monta a mensagem e abre o WhatsApp já preenchido
+- Botões de WhatsApp (no topo e flutuante) com mensagem pré-preenchida
+- Perguntas frequentes com `<details>` nativo
 - SEO básico: título, descrição, idioma, viewport, `robots.txt` e `sitemap.xml`
-- Textos em linguagem condicional, sem prometer aceitação ou indenização, respeitando as regras do mercado de seguros
+- Aviso legal no rodapé, com CNPJ, registro na SUSEP e esclarecimento de que o corretor não é seguradora
 
 ## 🛠️ Tecnologias
 
 - **HTML5**: estrutura semântica e conteúdo
-- **CSS3**: identidade visual, Grid, Flexbox e media queries
-- **JavaScript**: menu mobile, ano automático e formulário via `mailto:`
-- **Google Fonts**: DM Sans e Playfair Display
+- **CSS3**: Grid, Flexbox, variáveis de cor e media queries
+- **JavaScript**: monta a mensagem do formulário para o WhatsApp
+- **Google Fonts**: Bricolage Grotesque e Figtree
 - **GitHub Pages**: hospedagem
 - **Registro.br**: domínio próprio
 
@@ -33,8 +32,9 @@ Site institucional responsivo desenvolvido para uma corretora de seguros de vida
 
 ```
 ├── index.html
-├── styles.css
+├── style.css
 ├── script.js
+├── imagens/
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -55,9 +55,9 @@ Depois acesse `http://localhost:8000`.
 ## 📚 Aprendizados
 
 - Estruturação de um site institucional completo do zero
-- Design responsivo com CSS moderno
+- Design responsivo com CSS moderno e modo escuro
 - Publicação com GitHub Pages e configuração de domínio próprio (DNS)
-- Cuidados com LGPD e com a linguagem adequada ao setor de seguros
+- Atenção à linguagem e às regras do setor de seguros
 
 ## 👤 Autor
 

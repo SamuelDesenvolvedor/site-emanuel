@@ -7,7 +7,7 @@
 <meta name="description" content="Corretora de seguros com atendimento direto pelo WhatsApp. Seguro de vida, saúde, residencial, empresarial e consórcio, com orientação do início ao fim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=5"><link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://emanoelseguros.com.br/">
   <meta name="theme-color" content="#0b2a5b">
   <meta property="og:type" content="website">
@@ -120,15 +120,24 @@
 <div>
 <h2>Peça sua cotação em 2 minutos</h2>
 <p class="lead">Preencha o básico. Ao enviar, o WhatsApp abre com sua mensagem pronta e eu respondo com as opções e a recomendação para o seu perfil.</p>
-<p class="small">Seus dados são usados só para preparar a cotação e falar com você. Veja a <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
+<p class="small">Seus dados ficam só com a Emanoel Seguros e não são vendidos. <a href="politica-de-privacidade.html">Política de privacidade</a>.</p>
 </div>
-<form id="f">
-<label>Qual seguro você procura?
-<select id="prod"><option>Ainda não sei, quero orientação</option><option>Seguro de vida</option><option>Plano de saúde e odonto</option><option>Seguro residencial</option><option>Seguro empresarial</option><option>Vida em grupo</option><option>Consórcio</option><option>Outro</option></select></label>
+<form id="f" novalidate>
+<div id="passo1">
 <label>Nome completo<input id="nome" required autocomplete="name"></label>
 <label>WhatsApp<input id="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+<label class="chk"><input type="checkbox" id="ok"><span>Concordo em receber contato da Emanoel Seguros por WhatsApp ou telefone sobre esta cotação e que meu nome e número sejam guardados para isso. Veja a <a href="politica-de-privacidade.html">política de privacidade</a>.</span></label>
+<input type="text" id="website" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="erro1" class="erro" role="alert" hidden></p>
+<button type="button" id="cont" class="btn btn-main">Continuar</button>
+</div>
+<div id="passo2" hidden>
+<p class="obrigado">Contato recebido. Agora escolha o seguro e abra a conversa no WhatsApp.</p>
+<label>Qual seguro você procura?
+<select id="prod"><option>Ainda não sei, quero orientação</option><option>Seguro de vida</option><option>Plano de saúde e odonto</option><option>Seguro residencial</option><option>Seguro empresarial</option><option>Vida em grupo</option><option>Consórcio</option><option>Outro</option></select></label>
 <label>Quer contar mais alguma coisa?<textarea id="msg" rows="3"></textarea></label>
 <a id="send" class="btn btn-wa" style="text-align:center" href="https://wa.me/5511960649191" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-5.25 0-9.5 3.9-9.5 8.7 0 2 .75 3.85 2 5.3L3.7 21.5l4.6-2.3c1.1.4 2.3.6 3.7.6 5.25 0 9.5-3.9 9.5-8.7S17.25 2.5 12 2.5z"/><path style="fill:var(--wa)" transform="translate(6.5 5.9) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Enviar pelo WhatsApp</a>
+</div>
 </form>
 </div></section>
 
@@ -150,6 +159,7 @@
 
 <a class="btn btn-wa btn-ic fab" href="https://wa.me/5511960649191?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-5.25 0-9.5 3.9-9.5 8.7 0 2 .75 3.85 2 5.3L3.7 21.5l4.6-2.3c1.1.4 2.3.6 3.7.6 5.25 0 9.5-3.9 9.5-8.7S17.25 2.5 12 2.5z"/><path style="fill:var(--wa)" transform="translate(6.5 5.9) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
 
-<script src="script.js"></script>
+<aside id="nudge" class="nudge" hidden role="dialog" aria-label="Atendimento pelo WhatsApp"><button type="button" id="nudge-x" class="nudge-x" aria-label="Fechar">×</button><strong>Prefere falar direto no WhatsApp?</strong><span>Respondo rápido, sem formulário.</span><a id="nudge-a" class="btn btn-wa" href="https://wa.me/5511960649191?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">Chamar no WhatsApp</a></aside>
+<script src="script.js?v=5"></script>
 </body>
 </html>
